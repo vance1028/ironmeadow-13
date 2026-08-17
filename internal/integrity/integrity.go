@@ -79,7 +79,7 @@ func (c *Checker) Check(ctx context.Context, item manifest.Item) Result {
 
 	res.ActualSize = fi.Size()
 
-	if c.maxFileSizeBytes > 0 && fi.Size() >= c.maxFileSizeBytes {
+	if c.maxFileSizeBytes > 0 && fi.Size() > c.maxFileSizeBytes {
 		res.Status = StatusOversized
 		res.Reason = fmt.Sprintf("file size %d exceeds maximum %d", fi.Size(), c.maxFileSizeBytes)
 		res.Elapsed = time.Since(start)
